@@ -1,0 +1,143 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 760" font-family="Arial, Helvetica, sans-serif">
+  <rect width="1200" height="760" fill="#ffffff"/>
+  <text x="600" y="36" text-anchor="middle" font-size="22" font-weight="bold" fill="#222">Football Robot - Wiring Diagram (ME-9455 2WD kit + Raspberry Pi 5)</text>
+  <text x="600" y="60" text-anchor="middle" font-size="13" fill="#555">Pin numbers: GPIO = BCM number, (pin N) = physical header pin. All grounds must be connected together.</text>
+
+  <!-- Legend -->
+  <g font-size="12" fill="#333">
+    <line x1="40" y1="96" x2="70" y2="96" stroke="#d62728" stroke-width="4"/><text x="76" y="100">Power +</text>
+    <line x1="150" y1="96" x2="180" y2="96" stroke="#222" stroke-width="4"/><text x="186" y="100">Ground</text>
+    <line x1="250" y1="96" x2="280" y2="96" stroke="#1f77b4" stroke-width="4"/><text x="286" y="100">PWM speed (ENA/ENB)</text>
+    <line x1="430" y1="96" x2="460" y2="96" stroke="#2ca02c" stroke-width="4"/><text x="466" y="100">Direction (IN1-IN4)</text>
+    <line x1="600" y1="96" x2="630" y2="96" stroke="#ff7f0e" stroke-width="4"/><text x="636" y="100">Ultrasonic signal</text>
+    <line x1="760" y1="96" x2="790" y2="96" stroke="#9467bd" stroke-width="4"/><text x="796" y="100">Camera ribbon</text>
+    <line x1="900" y1="96" x2="930" y2="96" stroke="#8c564b" stroke-width="4"/><text x="936" y="100">Motor wires</text>
+  </g>
+
+  <!-- Raspberry Pi 5 -->
+  <rect x="380" y="190" width="230" height="350" rx="10" fill="#e8f5e9" stroke="#2e7d32" stroke-width="2.5"/>
+  <text x="495" y="215" text-anchor="middle" font-size="17" font-weight="bold" fill="#1b5e20">Raspberry Pi 5</text>
+  <g font-size="12" fill="#222">
+    <text x="602" y="244" text-anchor="end">GPIO12 (pin 32)</text>
+    <text x="602" y="274" text-anchor="end">GPIO5 (pin 29)</text>
+    <text x="602" y="304" text-anchor="end">GPIO6 (pin 31)</text>
+    <text x="602" y="334" text-anchor="end">GPIO13 (pin 33)</text>
+    <text x="602" y="364" text-anchor="end">GPIO20 (pin 38)</text>
+    <text x="602" y="394" text-anchor="end">GPIO21 (pin 40)</text>
+    <text x="602" y="434" text-anchor="end">GND (pin 39)</text>
+    <text x="388" y="284">CSI camera port</text>
+    <text x="388" y="424">5V (pin 2)</text>
+    <text x="388" y="454">GPIO23 (pin 16)</text>
+    <text x="388" y="484">GPIO24 (pin 18)</text>
+    <text x="388" y="514">GND (pin 6)</text>
+    <text x="495" y="532" text-anchor="middle" font-size="11" fill="#555">USB-C power</text>
+  </g>
+
+  <!-- L298N -->
+  <rect x="760" y="210" width="200" height="280" rx="10" fill="#ffebee" stroke="#c62828" stroke-width="2.5"/>
+  <text x="860" y="232" text-anchor="middle" font-size="17" font-weight="bold" fill="#b71c1c">L298N driver</text>
+  <text x="860" y="250" text-anchor="middle" font-size="10" fill="#555">remove ENA / ENB jumpers</text>
+  <g font-size="12" fill="#222">
+    <text x="768" y="244">ENA</text>
+    <text x="768" y="274">IN1</text>
+    <text x="768" y="304">IN2</text>
+    <text x="768" y="334">ENB</text>
+    <text x="768" y="364">IN3</text>
+    <text x="768" y="394">IN4</text>
+    <text x="768" y="434">GND</text>
+    <text x="952" y="264" text-anchor="end">OUT1</text>
+    <text x="952" y="294" text-anchor="end">OUT2</text>
+    <text x="952" y="434" text-anchor="end">OUT3</text>
+    <text x="952" y="464" text-anchor="end">OUT4</text>
+    <text x="800" y="484" text-anchor="middle">+12V in</text>
+    <text x="880" y="484" text-anchor="middle">GND</text>
+  </g>
+
+  <!-- Pi -> L298N control lines -->
+  <g stroke-width="3" fill="none">
+    <line x1="610" y1="240" x2="760" y2="240" stroke="#1f77b4"/>
+    <line x1="610" y1="270" x2="760" y2="270" stroke="#2ca02c"/>
+    <line x1="610" y1="300" x2="760" y2="300" stroke="#2ca02c"/>
+    <line x1="610" y1="330" x2="760" y2="330" stroke="#1f77b4"/>
+    <line x1="610" y1="360" x2="760" y2="360" stroke="#2ca02c"/>
+    <line x1="610" y1="390" x2="760" y2="390" stroke="#2ca02c"/>
+    <line x1="610" y1="430" x2="760" y2="430" stroke="#222"/>
+  </g>
+  <text x="685" y="452" text-anchor="middle" font-size="11" fill="#222">shared ground!</text>
+
+  <!-- Motors -->
+  <rect x="1030" y="225" width="140" height="80" rx="40" fill="#fff8e1" stroke="#8c564b" stroke-width="2.5"/>
+  <text x="1100" y="260" text-anchor="middle" font-size="15" font-weight="bold" fill="#5d4037">LEFT motor</text>
+  <text x="1100" y="280" text-anchor="middle" font-size="11" fill="#555">TT gear motor</text>
+  <rect x="1030" y="410" width="140" height="80" rx="40" fill="#fff8e1" stroke="#8c564b" stroke-width="2.5"/>
+  <text x="1100" y="445" text-anchor="middle" font-size="15" font-weight="bold" fill="#5d4037">RIGHT motor</text>
+  <text x="1100" y="465" text-anchor="middle" font-size="11" fill="#555">TT gear motor</text>
+  <g stroke="#8c564b" stroke-width="3" fill="none">
+    <polyline points="960,260 1000,260 1000,250 1030,250"/>
+    <polyline points="960,290 1000,290 1000,280 1030,280"/>
+    <polyline points="960,430 1000,430 1000,435 1030,435"/>
+    <polyline points="960,460 1000,460 1000,465 1030,465"/>
+  </g>
+  <text x="1100" y="330" text-anchor="middle" font-size="11" fill="#555">wheel spins backward?</text>
+  <text x="1100" y="345" text-anchor="middle" font-size="11" fill="#555">swap its 2 wires or set</text>
+  <text x="1100" y="360" text-anchor="middle" font-size="11" fill="#555">invert_left/right in config</text>
+
+  <!-- Motor battery -->
+  <rect x="760" y="610" width="230" height="80" rx="8" fill="#fce4ec" stroke="#d62728" stroke-width="2.5"/>
+  <text x="875" y="640" text-anchor="middle" font-size="15" font-weight="bold" fill="#b71c1c">Motor battery</text>
+  <text x="875" y="660" text-anchor="middle" font-size="12" fill="#333">2x 18650 (7.4V) or 4x AA (6V)</text>
+  <text x="875" y="678" text-anchor="middle" font-size="11" fill="#555">motors ONLY - never the Pi</text>
+  <!-- switch -->
+  <circle cx="800" cy="560" r="4" fill="#d62728"/><circle cx="800" cy="590" r="4" fill="#d62728"/>
+  <line x1="800" y1="560" x2="815" y2="586" stroke="#d62728" stroke-width="3"/>
+  <text x="745" y="580" text-anchor="end" font-size="12" fill="#333">on/off switch</text>
+  <line x1="800" y1="490" x2="800" y2="556" stroke="#d62728" stroke-width="3"/>
+  <line x1="800" y1="594" x2="800" y2="610" stroke="#d62728" stroke-width="3"/>
+  <line x1="880" y1="490" x2="880" y2="610" stroke="#222" stroke-width="3"/>
+
+  <!-- Power bank -->
+  <rect x="380" y="610" width="230" height="80" rx="8" fill="#e3f2fd" stroke="#1565c0" stroke-width="2.5"/>
+  <text x="495" y="640" text-anchor="middle" font-size="15" font-weight="bold" fill="#0d47a1">USB-C power bank</text>
+  <text x="495" y="660" text-anchor="middle" font-size="12" fill="#333">5V / 3A or more (PD)</text>
+  <text x="495" y="678" text-anchor="middle" font-size="11" fill="#555">powers the Pi only</text>
+  <line x1="495" y1="540" x2="495" y2="610" stroke="#d62728" stroke-width="4"/>
+
+  <!-- Camera -->
+  <rect x="50" y="230" width="180" height="100" rx="8" fill="#f3e5f5" stroke="#6a1b9a" stroke-width="2.5"/>
+  <text x="140" y="265" text-anchor="middle" font-size="15" font-weight="bold" fill="#4a148c">Pi Camera</text>
+  <text x="140" y="285" text-anchor="middle" font-size="11" fill="#555">mounted front, tilted</text>
+  <text x="140" y="300" text-anchor="middle" font-size="11" fill="#555">slightly down</text>
+  <line x1="230" y1="280" x2="380" y2="280" stroke="#9467bd" stroke-width="6"/>
+  <text x="305" y="270" text-anchor="middle" font-size="10" fill="#4a148c">Pi 5 cable</text>
+  <text x="305" y="300" text-anchor="middle" font-size="10" fill="#4a148c">(22-pin -> 15-pin)</text>
+
+  <!-- HC-SR04 -->
+  <rect x="50" y="395" width="160" height="125" rx="8" fill="#fff3e0" stroke="#e65100" stroke-width="2.5"/>
+  <text x="130" y="415" text-anchor="middle" font-size="15" font-weight="bold" fill="#e65100">HC-SR04</text>
+  <g font-size="12" fill="#222">
+    <text x="202" y="424" text-anchor="end">VCC</text>
+    <text x="202" y="454" text-anchor="end">TRIG</text>
+    <text x="202" y="484" text-anchor="end">ECHO</text>
+    <text x="202" y="514" text-anchor="end">GND</text>
+  </g>
+  <line x1="210" y1="420" x2="380" y2="420" stroke="#d62728" stroke-width="3"/>
+  <line x1="210" y1="450" x2="380" y2="450" stroke="#ff7f0e" stroke-width="3"/>
+  <!-- ECHO through 1k, node, 2k to GND -->
+  <line x1="210" y1="480" x2="250" y2="480" stroke="#ff7f0e" stroke-width="3"/>
+  <rect x="250" y="472" width="40" height="16" fill="#fff" stroke="#333" stroke-width="2"/>
+  <text x="270" y="467" text-anchor="middle" font-size="11" font-weight="bold">1kΩ</text>
+  <line x1="290" y1="480" x2="380" y2="480" stroke="#ff7f0e" stroke-width="3"/>
+  <circle cx="330" cy="480" r="4" fill="#ff7f0e"/>
+  <line x1="330" y1="480" x2="330" y2="486" stroke="#222" stroke-width="2"/>
+  <rect x="323" y="486" width="14" height="19" fill="#fff" stroke="#333" stroke-width="2"/>
+  <text x="342" y="500" font-size="11" font-weight="bold">2kΩ</text>
+  <line x1="330" y1="505" x2="330" y2="510" stroke="#222" stroke-width="2"/>
+  <line x1="210" y1="510" x2="380" y2="510" stroke="#222" stroke-width="3"/>
+  <circle cx="330" cy="510" r="4" fill="#222"/>
+  <text x="300" y="535" text-anchor="middle" font-size="10" fill="#555">2kΩ from ECHO node to GND</text>
+  <text x="130" y="565" text-anchor="middle" font-size="11" fill="#b71c1c" font-weight="bold">ECHO is 5V: the divider</text>
+  <text x="130" y="580" text-anchor="middle" font-size="11" fill="#b71c1c" font-weight="bold">drops it to ~3.3V.</text>
+  <text x="130" y="595" text-anchor="middle" font-size="11" fill="#b71c1c" font-weight="bold">Skipping it can kill the GPIO.</text>
+
+  <text x="600" y="740" text-anchor="middle" font-size="12" fill="#777">Not used: the kit's Arduino UNO (the Pi controls everything) and the TCRT5000 IR sensors (optional extra, see HARDWARE.md)</text>
+</svg>

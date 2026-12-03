@@ -1,0 +1,10 @@
+# Laptop (sim mode)
+opencv-contrib-python>=4.8
+numpy
+pytest
+
+# Optional: YOLO ball detector
+# ultralytics
+
+# Raspberry Pi only (install with apt, not pip):
+#   sudo apt install python3-picamera2 python3-gpiozero python3-lgpio
