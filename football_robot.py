@@ -51,8 +51,8 @@ MARKER_SIZE_M = 0.18         # black square side on the printed A4, measure it
 # Motors: L298N, BCM pin numbers (GPIO Zero uses BCM by default)
 LEFT_FORWARD, LEFT_BACKWARD, LEFT_ENABLE = 5, 6, 12      # IN1, IN2, ENA
 RIGHT_FORWARD, RIGHT_BACKWARD, RIGHT_ENABLE = 20, 21, 13  # IN3, IN4, ENB
-INVERT_LEFT = False
-INVERT_RIGHT = False
+INVERT_LEFT = True
+INVERT_RIGHT = True
 MAX_SPEED = 1.0             # global cap 0..1
 MIN_EFFECTIVE = 0.35        # PWM below this stalls the TT motors
 
