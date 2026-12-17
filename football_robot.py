@@ -54,7 +54,7 @@ RIGHT_FORWARD, RIGHT_BACKWARD, RIGHT_ENABLE = 20, 21, 13  # IN3, IN4, ENB
 INVERT_LEFT = True
 INVERT_RIGHT = True
 MAX_SPEED = 1.0             # global cap 0..1
-MIN_EFFECTIVE = 0.35        # PWM below this stalls the TT motors
+MIN_EFFECTIVE = 0.3       # PWM below this stalls the TT motors
 
 # Ultrasonic HC-SR04 (ECHO through the 1k/2k voltage divider!)
 ULTRASONIC_ENABLED = True
@@ -65,8 +65,8 @@ OBSTACLE_CM = 15.0
 # Control
 LOOP_HZ = 30.0
 STEER_KP, STEER_KI, STEER_KD = 0.6, 0.0, 0.08
-SEARCH_TURN_SPEED = 0.35
-APPROACH_SPEED = 0.45
+SEARCH_TURN_SPEED = 0.08
+APPROACH_SPEED = 0.25
 NEAR_DISTANCE_M = 0.45       # bigger ball -> start circling earlier
 ORBIT_SPEED = 0.30
 ORBIT_BALL_OFFSET = 0.45
