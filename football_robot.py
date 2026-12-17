@@ -33,11 +33,11 @@ import numpy as np
 # Camera
 CAM_WIDTH, CAM_HEIGHT, CAM_FPS = 640, 480, 30
 WEBCAM_INDEX = 0            # used in --sim
-HFOV_DEG = 66.0             # Pi Cam Module 3 ~66, v2 ~62
+HFOV_DEG = 54.0             # Pi Cam Module 3 ~66, v2 ~62
 FLIP_180 = False            # camera mounted upside down?
 
 # Ball (HSV colour range: find yours with --tune)
-HSV_LOWER = (17, 120, 100)  # yellow ball (measured from photo)
+HSV_LOWER = (17, 120, 50)  # yellow ball (measured from photo)
 HSV_UPPER = (32, 255, 255)
 MIN_RADIUS_PX = 10           # raise if it still sees small false blobs
 MIN_CIRCULARITY = 0.55
@@ -206,6 +206,7 @@ class BallDetector:
 
     def __init__(self):
         self.kernel = np.ones((5, 5), np.uint8)
+        self.close_kernel =cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(25,25))
         self.last_mask = None
 
     def detect(self, frame) -> Optional[Detection]:
@@ -213,7 +214,7 @@ class BallDetector:
         hsv = cv2.cvtColor(cv2.GaussianBlur(frame, (7, 7), 0), cv2.COLOR_BGR2HSV)
         mask = hsv_mask(hsv, HSV_LOWER, HSV_UPPER)
         mask = cv2.morphologyEx(mask, cv2.MORPH_OPEN, self.kernel)
-        mask = cv2.morphologyEx(mask, cv2.MORPH_CLOSE, self.kernel)
+        mask = cv2.morphologyEx(mask, cv2.MORPH_CLOSE, self.close_kernel)
         self.last_mask = mask
 
         contours, _ = cv2.findContours(mask, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
